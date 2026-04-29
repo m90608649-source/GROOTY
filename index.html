@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROOTY ELITE GAMING</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        :root { --primary: #2c7da0; --bg: #eef5ff; --card: #ffffff; --text: #1a2a3a; --border: #cfe3f0; --footer-bg: #1a2a3a; --footer-text: #cccccc; --footer-heading: #ffffff; }
+        body.dark-theme { --primary: #4a9fff; --bg: #1a1a2e; --card: #0f3460; --text: #e0e0e0; --border: #2a5298; --footer-bg: #0d1b2a; }
+        body.nature-theme { --primary: #2d6a4f; --bg: #d8f3dc; --card: #ffffff; --text: #1b4332; --border: #95d5b2; --footer-bg: #1b4332; }
+        body.sunset-theme { --primary: #e85d04; --bg: #fff3e6; --card: #ffffff; --text: #370617; --border: #ffba6b; --footer-bg: #370617; }
+        body.purple-theme { --primary: #7b2ff7; --bg: #f3e8ff; --card: #ffffff; --text: #2d004d; --border: #d8b4fe; --footer-bg: #2d004d; }
+        body { background: var(--bg); color: var(--text); transition: all 0.3s ease; }
+
+        .login-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--bg), #d4eaff); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+        .login-box { background: var(--card); padding: 2.5rem 2rem; border-radius: 40px; text-align: center; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .brand-3d-text { font-size: 2.8rem; font-weight: 900; letter-spacing: 3px; color: var(--primary); text-shadow: 1px 1px 0px #1a5a7a, 2px 2px 0px #1a5a7a, 3px 3px 0px #1a5a7a, 4px 4px 0px #1a5a7a, 5px 5px 10px rgba(0,0,0,0.2), 0 0 20px rgba(44,125,160,0.3); margin: 10px 0 5px; line-height: 1; transform: perspective(500px) rotateX(5deg); animation: float3d 3s ease-in-out infinite; }
+        @keyframes float3d { 0%, 100% { transform: perspective(500px) rotateX(5deg) translateY(0px); } 50% { transform: perspective(500px) rotateX(3deg) translateY(-5px); } }
+        .brand-subtitle-3d { font-size: 1.2rem; font-weight: 800; letter-spacing: 8px; color: var(--primary); text-shadow: 1px 1px 0px #1a5a7a, 2px 2px 0px #1a5a7a; margin-bottom: 8px; }
+        .brand-tagline-3d { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+        .hero-brand-3d { font-size: 2.2rem; font-weight: 900; letter-spacing: 3px; color: var(--primary); text-shadow: 1px 1px 0px #1a5a7a, 2px 2px 0px #1a5a7a, 3px 3px 8px rgba(0,0,0,0.15); }
+        .hero-subtitle-3d { font-size: 0.9rem; font-weight: 700; letter-spacing: 6px; color: var(--primary); }
+        .login-logo-circle { display: none !important; } h1, .subtitle, .tagline { display: none; }
+
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border); border-radius: 30px; font-size: 1rem; text-align: center; background: var(--card); color: var(--text); }
+        .btn-primary { background: var(--primary); color: white; padding: 12px; margin: 6px 0; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .btn-guest { background: var(--card); color: var(--primary); border: 2px solid var(--primary); padding: 12px; margin: 6px 0; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; }
+        .error-msg { color: #e07c7c; font-size: 0.8rem; min-height: 20px; }
+        .main-app { display: none; }
+
+        .top-bar { background: var(--card); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 100; }
+        .top-logo-area { display: flex; align-items: center; gap: 10px; }
+        .top-logo-area img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+        .header-brand-3d { font-size: 1.3rem; font-weight: 900; color: var(--primary); text-shadow: 1px 1px 0px rgba(0,0,0,0.3); }
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; color: white; }
+        .user-badge { background: #61a5c2; } .guest-badge { background: #ffa500; }
+        .exit-btn { background: rgba(255,255,255,0.3); border: none; color: white; cursor: pointer; font-size: 0.65rem; padding: 2px 5px; border-radius: 8px; }
+        .cart-icon-btn { background: var(--primary); color: white; border: none; font-size: 1.2rem; cursor: pointer; padding: 8px 12px; border-radius: 25px; display: flex; align-items: center; gap: 5px; font-weight: bold; position: relative; }
+        .cart-count { background: #ff4444; color: white; font-size: 0.7rem; padding: 2px 7px; border-radius: 50%; position: absolute; top: -8px; right: -8px; min-width: 20px; text-align: center; }
+
+        .page-nav { display: flex; gap: 8px; }
+        .page-nav-btn { background: transparent; border: 2px solid var(--primary); padding: 6px 15px; border-radius: 20px; font-weight: bold; color: var(--primary); cursor: pointer; font-size: 0.85rem; }
+        .page-nav-btn.active { background: var(--primary); color: white; }
+
+        .content { padding: 15px; max-width: 1300px; margin: 0 auto; min-height: 60vh; }
+        .page { display: none; } .page.active { display: block; }
+        .hero { background: linear-gradient(135deg, #d4eaff, #fff); border-radius: 20px; padding: 25px; text-align: center; margin-bottom: 15px; }
+
+        .section-title { font-size: 1.3rem; border-left: 4px solid var(--primary); padding-left: 10px; margin: 15px 0; }
+
+        .cafe-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 15px 0; }
+        .cafe-controls input, .cafe-controls select { width: auto; padding: 8px 15px; border-radius: 25px; border: 2px solid var(--primary); background: var(--card); color: var(--text); font-size: 0.9rem; text-align: center; }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+        .product-card { background: var(--card); border-radius: 15px; border: 1px solid var(--border); overflow: hidden; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-img { height: 130px; background: #f0f7ff; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 10px; }
+        .product-info strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+        .price { color: var(--primary); font-weight: bold; font-size: 1rem; }
+        .product-badges { font-size: 0.65rem; display: flex; gap: 3px; flex-wrap: wrap; margin: 4px 0; }
+        .product-badges span { background: #eef2f7; padding: 2px 6px; border-radius: 8px; color: var(--text); }
+        .add-cart-btn { background: var(--primary); color: white; border: none; padding: 8px; border-radius: 12px; cursor: pointer; width: 100%; font-size: 0.85rem; font-weight: bold; margin-top: 5px; }
+
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+        .game-card { background: var(--card); border-radius: 15px; border: 1px solid var(--border); overflow: hidden; }
+        .game-img { height: 130px; background: #f0f7ff; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .game-img img { width: 100%; height: 100%; object-fit: cover; }
+        .game-info { padding: 10px; text-align: center; }
+
+        .booking-form { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+        .booking-form input, .booking-form button { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 0.9rem; }
+        .booking-form button { background: var(--primary); color: white; border: none; cursor: pointer; }
+
+        .filter-btn { background: var(--card); color: var(--primary); border: 2px solid var(--primary); padding: 8px 15px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+        .sort-select { padding: 8px 12px; border-radius: 25px; border: 2px solid var(--primary); font-weight: bold; cursor: pointer; font-size: 0.85rem; background: var(--card); color: var(--text); }
+        .filter-panel { display: none; background: var(--card); border-radius: 20px; padding: 15px; margin: 15px 0; border: 1px solid var(--border); }
+        .filter-panel.show { display: block; }
+        .filter-group { margin: 10px 0; }
+        .filter-group label { font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 5px; color: var(--primary); }
+        .filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-options button { background: #f0f4f8; border: 1px solid var(--border); padding: 5px 12px; border-radius: 15px; cursor: pointer; font-size: 0.75rem; color: var(--text); }
+        .filter-options button.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+        .checkbox-group input { width: auto; }
+
+        .admin-sidebar { position: fixed; top: 0; right: -450px; width: 100%; max-width: 420px; height: 100%; background: var(--card); z-index: 9999; transition: right 0.3s ease; padding: 15px; overflow-y: auto; box-shadow: -5px 0 20px rgba(0,0,0,0.3); }
+        .admin-sidebar.open { right: 0 !important; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 10px; }
+        .close-btn { background: #e07c7c; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+        .admin-tabs { display: flex; gap: 4px; margin: 10px 0; flex-wrap: wrap; }
+        .admin-tab { background: #eef2f7; border: none; padding: 6px 9px; border-radius: 15px; cursor: pointer; font-size: 0.7rem; }
+        .admin-tab.active { background: var(--primary); color: white; }
+        .tab-pane { display: none; } .tab-pane.active { display: block; }
+        .form-group { margin: 8px 0; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: 3px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 12px; font-size: 0.85rem; background: var(--card); color: var(--text); }
+        .save-btn { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 20px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 8px; }
+        .remove-btn { background: #e07c7c; color: white; border: none; padding: 4px 10px; border-radius: 10px; cursor: pointer; font-size: 0.75rem; }
+        .edit-btn { background: #ffa500; color: white; border: none; padding: 4px 10px; border-radius: 10px; cursor: pointer; font-size: 0.75rem; }
+        .divider { border-top: 2px solid #eee; margin: 12px 0; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: #f9fcff; border-radius: 10px; margin: 5px 0; font-size: 0.85rem; gap: 8px; flex-wrap: wrap; }
+        .item-row img { width: 35px; height: 35px; border-radius: 8px; object-fit: cover; }
+        .theme-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+        .theme-opt { padding: 10px; border-radius: 12px; border: 2px solid #ddd; cursor: pointer; text-align: center; font-size: 0.8rem; }
+        .theme-opt.active { border-color: var(--primary); background: var(--primary); color: white; font-weight: bold; }
+        .color-dot { width: 25px; height: 25px; border-radius: 50%; margin: 0 auto 5px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000; justify-content: center; align-items: center; }
+        .modal.show { display: flex !important; }
+        .modal-box { background: var(--card); padding: 20px; border-radius: 20px; text-align: center; width: 90%; max-width: 380px; max-height: 80vh; overflow-y: auto; color: var(--text); }
+        .modal-box input, .modal-box select { width: 100%; padding: 10px; margin: 8px 0; border-radius: 15px; border: 1px solid #ddd; background: var(--card); color: var(--text); }
+        .chat-btn { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; z-index: 99; border: none; }
+        .chat-modal { display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; background: var(--card); border-radius: 15px; z-index: 100; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .chat-header { background: var(--primary); color: white; padding: 10px; display: flex; justify-content: space-between; }
+        .chat-messages { height: 250px; overflow-y: auto; padding: 10px; background: #f9fcff; }
+        .chat-message { margin: 6px 0; padding: 6px 10px; border-radius: 12px; max-width: 85%; font-size: 0.85rem; }
+        .chat-message.user { background: var(--primary); color: white; margin-left: auto; }
+        .chat-message.admin { background: #e9ecef; color: #333; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; font-size: 0.85rem; text-align: left; }
+        .cart-item button { background: #e07c7c; color: white; border: none; padding: 3px 8px; border-radius: 10px; cursor: pointer; font-size: 0.7rem; }
+
+        .site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 30px 20px 20px; margin-top: 30px; font-size: 0.85rem; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+        .footer-col h4 { color: var(--footer-heading); margin-bottom: 10px; font-size: 1rem; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li { margin-bottom: 6px; }
+        .social-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .social-links a { color: var(--footer-text); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; display: flex; align-items: center; gap: 5px; }
+        .social-links a:hover { color: var(--primary); }
+        .footer-bottom { text-align: center; margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <div class="brand-3d-text" id="brand3dText">GROOTY ELITE</div>
+        <div class="brand-subtitle-3d" id="brand3dSubtitle">GAMING</div>
+        <p class="brand-tagline-3d" id="brand3dTagline">Your Ultimate Gaming Destination</p>
+        <input type="text" id="loginName" placeholder="Enter Your Full Name">
+        <input type="tel" id="loginPhone" placeholder="Enter Phone Number (10 digits)">
+        <input type="email" id="loginEmail" placeholder="Enter Your Email (Optional)">
+        <button class="btn-primary" onclick="userLogin()">🎮 Enter Game Zone</button>
+        <button class="btn-guest" onclick="guestLogin()">👤 Continue as Guest</button>
+        <div class="error-msg" id="loginError"></div>
+    </div>
+</div>
+
+<div id="mainApp" class="main-app">
+    <div class="top-bar">
+        <div class="top-logo-area">
+            <img id="navLogoImg" src="" alt="Logo" style="display:none;">
+            <strong class="header-brand-3d" id="headerTitle">GROOTY ELITE</strong>
+        </div>
+        <div class="page-nav">
+            <button class="page-nav-btn active" onclick="switchPage('cafe', this)">🎮 Game Cafe</button>
+            <button class="page-nav-btn" onclick="switchPage('products', this)">🛒 Products</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <button class="cart-icon-btn" onclick="openCartModal()">🛒 <span id="cartCountDisplay" class="cart-count">0</span></button>
+            <span id="userBadge" class="badge user-badge">👤 User</span>
+            <button onclick="openAdminPanel()" style="background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--primary);">⋮</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="page active" id="pageCafe">
+            <div class="hero"><div class="hero-brand-3d" id="heroBrand3d">GROOTY ELITE</div><div class="hero-subtitle-3d" id="heroSubtitle3d">GAMING</div><p>🎮 Browse all games → Search → Filter by system</p></div>
+            <div style="background:var(--card);border-radius:15px;padding:15px;text-align:center;margin-bottom:15px;"><h3>About Us</h3><p id="bioText">Welcome to GROOTY ELITE</p></div>
+            <div class="cafe-controls">
+                <input id="cafeGameSearch" placeholder="🔍 Search games..." oninput="filterGames()">
+                <select id="cafeSystemFilter" onchange="filterGames()">
+                    <option value="all">🖥️ All Systems</option>
+                </select>
+            </div>
+            <h3 class="section-title">Available Games</h3>
+            <div class="games-grid" id="gamesRow"></div>
+            <div style="background:var(--card);border-radius:15px;padding:15px;text-align:center;margin-top:20px;"><h3>📅 Book a Table</h3><div class="booking-form"><input id="bookName" placeholder="Name"><input id="bookPhone" placeholder="Phone"><input id="bookDate" type="date"><input id="bookTime" type="time"><button onclick="bookTable()">Book</button></div></div>
+        </div>
+        <div class="page" id="pageProducts">
+            <div class="hero"><div class="hero-brand-3d" id="heroBrand3dProd">GROOTY ELITE</div><p>Add to Cart → Checkout → WhatsApp</p></div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="productSearch" style="max-width:250px;padding:8px;border-radius:20px;border:1px solid var(--border);text-align:center;background:var(--card);color:var(--text);" placeholder="🔍 Search..." oninput="loadAllData()">
+                <select class="sort-select" id="sortSelect" onchange="loadAllData()"><option value="default">Default</option><option value="price-asc">Low→High</option><option value="price-desc">High→Low</option></select>
+                <button class="filter-btn" onclick="toggleFilterPanel()">⚙️ Filters</button>
+            </div>
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-group"><label>📦 In Stock</label><div class="checkbox-group"><input type="checkbox" id="filterInStock" onchange="loadAllData()"> Only in-stock</div></div>
+                <div class="filter-group"><label>🏷️ Condition</label><div class="filter-options" id="conditionFilters"><button class="active" onclick="setFilter('condition','all',this)">All</button><button onclick="setFilter('condition','New',this)">New</button><button onclick="setFilter('condition','Pre-owned',this)">Pre-owned</button></div></div>
+                <div class="filter-group"><label>🖥️ Platform</label><div class="filter-options" id="platformFilters"><button class="active" onclick="setFilter('platform','all',this)">All</button><button onclick="setFilter('platform','PC',this)">PC</button><button onclick="setFilter('platform','PS5',this)">PS5</button><button onclick="setFilter('platform','Xbox',this)">Xbox</button><button onclick="setFilter('platform','Switch',this)">Switch</button></div></div>
+                <div style="display:flex;gap:10px;margin-top:10px;"><button style="flex:1;background:var(--primary);color:white;padding:8px;border-radius:20px;border:none;" onclick="applyFilters()">✅ Apply</button><button style="flex:1;background:#eee;padding:8px;border-radius:20px;border:none;" onclick="clearFilters()">🔄 Clear</button></div>
+            </div>
+            <h3 class="section-title">All Products</h3>
+            <div class="products-grid" id="productsRow"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col"><h4>PLATFORMS</h4><ul><li>PS5</li><li>PS4</li><li>Xbox</li><li>PC</li><li>Switch</li></ul></div>
+            <div class="footer-col"><h4>INFO</h4><ul><li>About</li><li>FAQs</li><li>Privacy</li><li>Terms</li></ul></div>
+            <div class="footer-col"><h4>📞 CONTACT</h4><div id="footerContactDetails"><p>📞 +91 9876543210</p><p>📧 support@grootyelite.com</p><p id="footerLocation" style="margin-top:5px;">📍 Location</p></div><div class="social-links" id="footerSocialLinks"><a href="#" id="waLink" target="_blank">💬 WhatsApp</a><a href="#" id="igLink" target="_blank">📸 Instagram</a><a href="#" id="fbLink" target="_blank">👍 Facebook</a><a href="#" id="ytLink" target="_blank">▶️ YouTube</a></div></div>
+            <div class="footer-col"><h4>PAYMENT</h4><p>💳 🏦 📱 💵</p><div style="margin-top:10px;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" style="height:35px;margin:3px;"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" style="height:35px;margin:3px;"></div></div>
+        </div>
+        <div class="footer-bottom"><p id="footerBill">© 2026 GROOTY ELITE GAMING</p></div>
+    </footer>
+
+    <button class="chat-btn" onclick="toggleChat()">💬</button>
+    <div class="chat-modal" id="chatModal"><div class="chat-header"><span>Support</span><button style="background:none;border:none;color:white;cursor:pointer;" onclick="toggleChat()">✕</button></div><div class="chat-messages" id="chatMessages"></div><div style="display:flex;padding:8px;"><input id="chatInput" placeholder="Message..." style="flex:1;padding:6px;border-radius:15px;border:1px solid #ddd;background:var(--card);color:var(--text);"><button onclick="sendChat()" style="background:var(--primary);color:white;border:none;padding:6px 12px;border-radius:15px;">Send</button></div></div>
+    <div class="modal" id="cartModal"><div class="modal-box"><h3>🛒 Cart</h3><div id="cartItemsList" style="max-height:300px;overflow-y:auto;"></div><div style="font-weight:bold;" id="cartTotal">Total: ₹0</div><button class="btn-primary" style="background:#27ae60;" onclick="checkoutCart()">💳 Checkout</button><button class="btn-primary" style="background:#e07c7c;" onclick="clearCart()">🗑️ Clear</button><button style="background:none;border:none;color:#999;" onclick="document.getElementById('cartModal').classList.remove('show')">✕ Close</button></div></div>
+</div>
+
+<div class="modal" id="adminPassModal"><div class="modal-box"><h3>🔐 Admin</h3><input type="password" id="adminPassInput" placeholder="Password"><button class="btn-primary" onclick="verifyAdminPass()">Open</button><button style="background:none;border:none;color:#999;" onclick="document.getElementById('adminPassModal').classList.remove('show')">Cancel</button><div class="error-msg" id="adminPassError"></div></div></div>
+<div class="modal" id="gameEditModal"><div class="modal-box"><h3>✏️ Edit Game</h3><input id="editGameName" placeholder="Game name"><select id="editGameSystem"><option value="">Select system...</option></select><input id="editGameGenre" placeholder="Genre"><div style="margin:8px 0;"><label style="font-size:0.8rem;">Image</label><input type="file" id="editGameImage" accept="image/*"></div><button class="btn-primary" onclick="saveGameEdit()">💾 Save</button><button style="background:none;border:none;color:#999;" onclick="document.getElementById('gameEditModal').classList.remove('show')">Cancel</button></div></div>
+
+<div class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header"><h3>⚙️ Admin</h3><button class="close-btn" onclick="closeAdminPanel()">✕</button></div>
+    <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('branding',this)">🎨 Brand</button>
+        <button class="admin-tab" onclick="switchTab('theme',this)">🌈 Theme</button>
+        <button class="admin-tab" onclick="switchTab('systems',this)">🎮 Systems</button>
+        <button class="admin-tab" onclick="switchTab('games',this)">🕹️ Games</button>
+        <button class="admin-tab" onclick="switchTab('products',this)">💰 Products</button>
+        <button class="admin-tab" onclick="switchTab('orders',this)">📦 Orders</button>
+        <button class="admin-tab" onclick="switchTab('carts',this)">🛒 Carts</button>
+        <button class="admin-tab" onclick="switchTab('users',this)">👤 Users</button>
+        <button class="admin-tab" onclick="switchTab('chats',this)">💬 Chats</button>
+        <button class="admin-tab" onclick="switchTab('bookings',this)">📅 Bookings</button>
+        <button class="admin-tab" onclick="switchTab('settings',this)">⚙️ Settings</button>
+    </div>
+    <div class="tab-pane active" id="tabBranding">
+        <h4>🖼️ Navbar Logo</h4>
+        <div class="logo-preview-box" onclick="document.getElementById('navLogoInput').click()" style="width:70px;height:70px;border-radius:10px;border:2px dashed var(--primary);margin:8px auto;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;background:#f9fcff;"><img id="adminNavLogoPreview" alt="Preview" style="width:100%;height:100%;object-fit:cover;display:none;"><span id="navLogoPlaceholder" style="font-size:1.5rem;">🖼️</span></div>
+        <input type="file" id="navLogoInput" accept="image/*" style="display:none;" onchange="handleNavLogoUpload(this)">
+        <button class="remove-btn" onclick="removeNavLogo()" style="width:100%;margin-top:5px;">🗑️ Remove Logo</button>
+        <div class="divider"></div>
+        <div class="form-group"><label>Brand Name</label><input id="adminBrandName"></div>
+        <div class="form-group"><label>Subtitle</label><input id="adminSubtitle"></div>
+        <div class="form-group"><label>Tagline</label><input id="adminTagline"></div>
+        <div class="form-group"><label>Bio</label><textarea id="adminBio"></textarea></div>
+        <button class="save-btn" onclick="saveBranding()">💾 Save</button>
+    </div>
+    <div class="tab-pane" id="tabTheme"><h4>Theme</h4><div class="theme-options"><div class="theme-opt active" onclick="selectTheme('default',this)"><div class="color-dot" style="background:#2c7da0;"></div>Blue</div><div class="theme-opt" onclick="selectTheme('dark',this)"><div class="color-dot" style="background:#1a1a2e;"></div>Dark</div><div class="theme-opt" onclick="selectTheme('nature',this)"><div class="color-dot" style="background:#2d6a4f;"></div>Green</div><div class="theme-opt" onclick="selectTheme('sunset',this)"><div class="color-dot" style="background:#e85d04;"></div>Sunset</div><div class="theme-opt" onclick="selectTheme('purple',this)"><div class="color-dot" style="background:#7b2ff7;"></div>Purple</div></div><button class="save-btn" onclick="saveTheme()">💾 Save</button></div>
+    <div class="tab-pane" id="tabSystems"><div class="form-group"><input id="sysName" placeholder="System name"></div><div class="form-group"><input type="file" id="sysImage" accept="image/*"></div><button class="save-btn" onclick="addSystem()">➕ Add</button><div id="systemsList" style="margin-top:10px;"></div></div>
+    <div class="tab-pane" id="tabGames"><div class="form-group"><input id="gameName" placeholder="Game name"><select id="gameSystem"><option value="">Select system...</option></select></div><div class="form-group"><input id="gameGenre" placeholder="Genre"></div><div class="form-group"><input type="file" id="gameImage" accept="image/*"></div><button class="save-btn" onclick="addGame()">➕ Add</button><div id="gamesList" style="margin-top:10px;"></div></div>
+    <div class="tab-pane" id="tabProducts"><div class="form-group"><input id="prodName" placeholder="Product name"><input type="number" id="prodPrice" placeholder="Price (₹)"></div><div class="form-group"><select id="prodCategory"><option value="">Platform</option><option>PC</option><option>PS5</option><option>Xbox</option><option>Switch</option></select><select id="prodCondition"><option>New</option><option>Pre-owned</option></select></div><div class="form-group"><label>In Stock</label><div class="checkbox-group"><input type="checkbox" id="prodInStock" checked> Available</div></div><div class="form-group"><input type="file" id="prodImage" accept="image/*"></div><button class="save-btn" onclick="addProduct()">➕ Add</button><div id="productsList" style="margin-top:10px;"></div></div>
+    <div class="tab-pane" id="tabOrders"><div id="ordersList"></div><button class="remove-btn" style="width:100%;padding:8px;" onclick="clearAll('orders')">🗑️ Clear</button></div>
+    <div class="tab-pane" id="tabCarts"><div id="cartsList"></div><button class="remove-btn" style="width:100%;padding:8px;" onclick="clearAll('carts')">🗑️ Clear</button></div>
+    <div class="tab-pane" id="tabUsers"><div id="usersList"></div><button class="remove-btn" style="width:100%;padding:8px;" onclick="clearAll('users')">🗑️ Clear</button></div>
+    <div class="tab-pane" id="tabChats"><div id="chatsList"></div><button class="remove-btn" style="width:100%;padding:8px;" onclick="clearAll('chats')">🗑️ Clear</button></div>
+    <div class="tab-pane" id="tabBookings"><div id="bookingsList"></div><button class="remove-btn" style="width:100%;padding:8px;" onclick="clearAll('bookings')">🗑️ Clear</button></div>
+    <div class="tab-pane" id="tabSettings">
+        <h4>📍 Contact Details</h4>
+        <div class="form-group"><label>📍 Location</label><input id="adminLocation" placeholder="Enter your address"></div>
+        <div class="form-group"><label>📞 Phone</label><input id="adminPhone"></div>
+        <div class="form-group"><label>📧 Email</label><input id="adminEmail"></div>
+        <div class="form-group"><label>💬 WhatsApp Link</label><input id="adminWhatsapp" placeholder="https://wa.me/919876543210"></div>
+        <div class="form-group"><label>📸 Instagram Link</label><input id="adminInstagram" placeholder="https://instagram.com/..."></div>
+        <div class="form-group"><label>👍 Facebook Link</label><input id="adminFacebook" placeholder="https://facebook.com/..."></div>
+        <div class="form-group"><label>▶️ YouTube Link</label><input id="adminYoutube" placeholder="https://youtube.com/..."></div>
+        <button class="save-btn" onclick="saveLocation()">💾 Save Contact</button>
+        <div class="divider"></div>
+        <h4>🔐 Password</h4>
+        <div class="form-group"><input type="password" id="currentPass" placeholder="Current"><input type="password" id="newPass" placeholder="New"><input type="password" id="confirmPass" placeholder="Confirm"></div>
+        <button class="save-btn" style="background:#ffa500;" onclick="changePassword()">🔐 Change</button>
+        <div id="passMsg" style="font-size:0.75rem;"></div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+    import { getDatabase, ref, set, get, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+    const firebaseConfig = { apiKey:"AIzaSyChQ870xiYYR9e_hFcS_DdLEi9XbRMil2M",authDomain:"grooty-elite.firebaseapp.com",databaseURL:"https://grooty-elite-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"grooty-elite",storageBucket:"grooty-elite.firebasestorage.app",messagingSenderId:"476512543545",appId:"1:476512543545:web:4747ee03bd2547de1c6c08" };
+    const app = initializeApp(firebaseConfig), db = getDatabase(app), DEFAULT_PASSWORD='admin123';
+    let currentUser=null, isGuest=false, adminVerified=false, allSystems={}, allGames={}, currentTheme='default', cart=[], filterCondition='all', filterPlatform='all', editingGameId=null;
+
+    const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    function playSound(){ if(audioCtx.state==='suspended')audioCtx.resume(); var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='sine';o.frequency.setValueAtTime(800,audioCtx.currentTime);g.gain.setValueAtTime(0.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.3);o.start();o.stop(audioCtx.currentTime+0.3); }
+
+    function loadCart(){ if(!currentUser||isGuest){cart=[];updateCartUI();return;} onValue(ref(db,'carts/'+currentUser.uid),snap=>{cart=snap.exists()?snap.val().items||[]:[];updateCartUI();}); }
+    function saveCart(){ if(!currentUser||isGuest)return; set(ref(db,'carts/'+currentUser.uid),{items:cart,updatedAt:new Date().toISOString()}); }
+    function updateCartUI(){ document.getElementById('cartCountDisplay').textContent=cart.length; }
+    window.addToCart=(p)=>{ if(isGuest){alert('Login required!');return;} var ex=cart.find(i=>i.id===p.id); if(ex)ex.qty=(ex.qty||1)+1; else cart.push({...p,qty:1}); saveCart();updateCartUI();playSound();alert('✅ Added!'); };
+    window.removeFromCart=(i)=>{cart.splice(i,1);saveCart();updateCartUI();renderCartModal();};
+    window.clearCart=()=>{cart=[];saveCart();updateCartUI();document.getElementById('cartModal').classList.remove('show');};
+    window.openCartModal=()=>{if(isGuest){alert('Login!');return;}renderCartModal();document.getElementById('cartModal').classList.add('show');};
+    function renderCartModal(){var t=cart.reduce((s,i)=>s+(i.price||0)*(i.qty||1),0);document.getElementById('cartTotal').textContent='Total: ₹'+t;var l=document.getElementById('cartItemsList');if(cart.length===0){l.innerHTML='<p>Empty</p>';return;}l.innerHTML=cart.map((i,idx)=>'<div class="cart-item"><div><strong>'+i.name+'</strong> x'+i.qty+' - ₹'+(i.price*i.qty)+'</div><button onclick="removeFromCart('+idx+')">✕</button></div>').join('');}
+    window.checkoutCart=()=>{if(cart.length===0){alert('Empty!');return;}var t=cart.reduce((s,i)=>s+(i.price||0)*(i.qty||1),0);var items=cart.map(i=>i.name+' x'+i.qty+' - ₹'+(i.price*i.qty)).join('\n');var msg='Hi! Order:\n'+items+'\nTotal: ₹'+t+'\nName: '+(currentUser?.name||'N/A')+'\nPhone: '+(currentUser?.phone||'N/A');window.open('https://wa.me/919876543210?text='+encodeURIComponent(msg),'_blank');cart=[];saveCart();updateCartUI();document.getElementById('cartModal').classList.remove('show');};
+
+    window.userLogin=async()=>{var n=document.getElementById('loginName').value.trim(),p=document.getElementById('loginPhone').value.trim().replace(/[^0-9]/g,''),e=document.getElementById('loginEmail').value.trim();if(!n||!p){document.getElementById('loginError').textContent='Enter Name and Phone';return;}if(p.length!==10){document.getElementById('loginError').textContent='10-digit number';return;}currentUser={name:n,phone:p,email:e||'',uid:'u_'+Date.now()};isGuest=false;await push(ref(db,'users'),currentUser);showMainApp(n);};
+    window.guestLogin=()=>{isGuest=true;currentUser={name:'Guest',phone:'N/A',email:'',uid:'guest_'+Date.now()};showMainApp('Guest');};
+    function showMainApp(name){document.getElementById('loginPage').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('userBadge').innerHTML=isGuest?'👤 Guest <button class="exit-btn" onclick="logout()">✕</button>':'👤 '+name+' <button class="exit-btn" onclick="logout()">✕</button>';document.getElementById('userBadge').className=isGuest?'badge guest-badge':'badge user-badge';loadCart();loadAllData();}
+    window.logout=()=>{currentUser=null;isGuest=false;adminVerified=false;cart=[];document.getElementById('loginPage').style.display='flex';document.getElementById('mainApp').style.display='none';document.getElementById('adminSidebar').classList.remove('open');};
+
+    window.switchPage=(page,el)=>{document.querySelectorAll('.page-nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('pageCafe').classList.toggle('active',page==='cafe');document.getElementById('pageProducts').classList.toggle('active',page==='products');};
+    window.openAdminPanel=()=>{if(adminVerified)document.getElementById('adminSidebar').classList.add('open');else document.getElementById('adminPassModal').classList.add('show');};
+    window.closeAdminPanel=()=>{document.getElementById('adminSidebar').classList.remove('open');adminVerified=false;};
+    window.verifyAdminPass=async()=>{var p=document.getElementById('adminPassInput').value;var s=await get(ref(db,'adminSettings/password'));if(p===(s.exists()?s.val():DEFAULT_PASSWORD)){adminVerified=true;document.getElementById('adminPassModal').classList.remove('show');document.getElementById('adminSidebar').classList.add('open');loadAdminFormData();}else document.getElementById('adminPassError').textContent='Wrong!';};
+    window.switchTab=(tn,el)=>{document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));document.getElementById('tab'+tn.charAt(0).toUpperCase()+tn.slice(1)).classList.add('active');};
+
+    window.selectTheme=(theme,el)=>{currentTheme=theme;document.querySelectorAll('.theme-opt').forEach(t=>t.classList.remove('active'));el.classList.add('active');applyTheme(theme);};
+    window.saveTheme=async()=>{await set(ref(db,'settings/theme'),currentTheme);alert('✅ Saved!');};
+    function applyTheme(theme){document.body.className='';var m={dark:'dark-theme',nature:'nature-theme',sunset:'sunset-theme',purple:'purple-theme'};if(m[theme])document.body.classList.add(m[theme]);}
+
+    window.filterGames=()=>{
+        var search = (document.getElementById('cafeGameSearch')?.value || '').toLowerCase();
+        var systemFilter = document.getElementById('cafeSystemFilter')?.value || 'all';
+        var container = document.getElementById('gamesRow');
+        if(!container) return;
+        var games = Object.entries(allGames);
+        if(systemFilter !== 'all') games = games.filter(([id,g]) => g.systemId === systemFilter);
+        if(search) games = games.filter(([id,g]) => g.name.toLowerCase().includes(search));
+        container.innerHTML = games.length === 0 ? '<div style="text-align:center;padding:20px;grid-column:1/-1;">No games found</div>' : '';
+        games.forEach(([id,game]) => {
+            var sysName = (allSystems[game.systemId]?.name) || 'Unknown';
+            container.innerHTML += '<div class="game-card"><div class="game-img">'+(game.imageBase64?'<img src="'+game.imageBase64+'">':'🕹️')+'</div><div class="game-info"><strong>'+game.name+'</strong>'+(game.genre?'<div style="font-size:0.7rem;">'+game.genre+'</div>':'')+'<div style="font-size:0.65rem;color:var(--primary);">'+sysName+'</div></div></div>';
+        });
+    };
+
+    window.handleNavLogoUpload=(input)=>{if(input.files[0]){var r=new FileReader();r.onload=(e)=>{var logo=e.target.result;document.getElementById('navLogoImg').src=logo;document.getElementById('navLogoImg').style.display='block';document.getElementById('adminNavLogoPreview').src=logo;document.getElementById('adminNavLogoPreview').style.display='block';document.getElementById('navLogoPlaceholder').style.display='none';set(ref(db,'settings/navLogo'),logo);};r.readAsDataURL(input.files[0]);}};
+    window.removeNavLogo=()=>{document.getElementById('navLogoImg').style.display='none';document.getElementById('adminNavLogoPreview').style.display='none';document.getElementById('navLogoPlaceholder').style.display='block';set(ref(db,'settings/navLogo'),null);};
+
+    window.editGame=(gid)=>{if(!adminVerified)return;editingGameId=gid;get(ref(db,'cafeGames/'+gid)).then(snap=>{if(snap.exists()){var g=snap.val();document.getElementById('editGameName').value=g.name||'';document.getElementById('editGameGenre').value=g.genre||'';var sel=document.getElementById('editGameSystem');sel.innerHTML='<option value="">Select...</option>';Object.entries(allSystems).forEach(([id,sy])=>{sel.innerHTML+='<option value="'+id+'"'+(id===g.systemId?' selected':'')+'>'+sy.name+'</option>';});document.getElementById('gameEditModal').classList.add('show');}});};
+    window.saveGameEdit=async()=>{if(!editingGameId)return;var n=document.getElementById('editGameName').value.trim(),sid=document.getElementById('editGameSystem').value,gen=document.getElementById('editGameGenre').value.trim();if(!n||!sid){alert('Required!');return;}var up={name:n,systemId:sid,genre:gen};var f=document.getElementById('editGameImage').files[0];if(f){var r=new FileReader();r.onload=async(e)=>{up.imageBase64=e.target.result;await update(ref(db,'cafeGames/'+editingGameId),up);alert('✅ Updated!');document.getElementById('gameEditModal').classList.remove('show');editingGameId=null;};r.readAsDataURL(f);}else{await update(ref(db,'cafeGames/'+editingGameId),up);alert('✅ Updated!');document.getElementById('gameEditModal').classList.remove('show');editingGameId=null;}};
+
+    window.saveBranding=async()=>{var d={brandName:document.getElementById('adminBrandName').value||'GROOTY ELITE',subtitle:document.getElementById('adminSubtitle').value||'GAMING',tagline:document.getElementById('adminTagline').value||'Your Ultimate Gaming Destination',bio:document.getElementById('adminBio').value||'Welcome'};await set(ref(db,'settings/branding'),d);applyB(d);alert('✅ Saved!');};
+    window.saveLocation=async()=>{var d={location:document.getElementById('adminLocation').value,phone:document.getElementById('adminPhone').value,email:document.getElementById('adminEmail').value,whatsapp:document.getElementById('adminWhatsapp').value,instagram:document.getElementById('adminInstagram').value,facebook:document.getElementById('adminFacebook').value,youtube:document.getElementById('adminYoutube').value};await set(ref(db,'settings/contact'),d);applyL(d);alert('✅ Saved!');};
+    window.changePassword=async()=>{var cp=document.getElementById('currentPass').value,np=document.getElementById('newPass').value,con=document.getElementById('confirmPass').value;var s=await get(ref(db,'adminSettings/password'));if(cp!==(s.exists()?s.val():DEFAULT_PASSWORD)){document.getElementById('passMsg').textContent='Wrong password';return;}if(np.length<4||np!==con){document.getElementById('passMsg').textContent='Invalid';return;}await set(ref(db,'adminSettings/password'),np);document.getElementById('passMsg').textContent='✅ Changed!';};
+
+    function applyB(d){
+        if(d.brandName){['brand3dText','headerTitle','heroBrand3d','heroBrand3dProd'].forEach(id=>{var el=document.getElementById(id);if(el)el.textContent=d.brandName;});document.title=d.brandName;}
+        if(d.subtitle){document.getElementById('brand3dSubtitle').textContent=d.subtitle;document.getElementById('heroSubtitle3d').textContent=d.subtitle;}
+        if(d.tagline)document.getElementById('brand3dTagline').textContent=d.tagline;
+        if(d.bio)document.getElementById('bioText').textContent=d.bio;
+    }
+    function applyL(d){
+        var fc=document.getElementById('footerContactDetails');if(fc&&d.phone&&d.email){fc.innerHTML='<p>📞 '+d.phone+'</p><p>📧 '+d.email+'</p>';if(d.location){fc.innerHTML+='<p style="margin-top:5px;">📍 '+d.location+'</p>';}else{fc.innerHTML+='<p style="margin-top:5px;">📍 Location</p>';}}
+        var fl=document.getElementById('footerLocation');if(fl){fl.textContent=d.location?'📍 '+d.location:'📍 Location';}
+        var wa=document.getElementById('waLink');if(wa&&d.whatsapp)wa.href=d.whatsapp; else if(wa)wa.href='#';
+        var ig=document.getElementById('igLink');if(ig&&d.instagram)ig.href=d.instagram; else if(ig)ig.href='#';
+        var fb=document.getElementById('fbLink');if(fb&&d.facebook)fb.href=d.facebook; else if(fb)fb.href='#';
+        var yt=document.getElementById('ytLink');if(yt&&d.youtube)yt.href=d.youtube; else if(yt)yt.href='#';
+    }
+
+    window.addSystem=async()=>{var n=document.getElementById('sysName').value.trim();if(!n)return;var f=document.getElementById('sysImage').files[0];if(f){var r=new FileReader();r.onload=async(e)=>{await push(ref(db,'systems'),{name:n,imageBase64:e.target.result});};r.readAsDataURL(f);}else await push(ref(db,'systems'),{name:n,imageBase64:null});document.getElementById('sysName').value='';alert('✅ Added!');};
+    window.addGame=async()=>{var n=document.getElementById('gameName').value.trim(),s=document.getElementById('gameSystem').value;if(!n||!s)return;var gen=document.getElementById('gameGenre')?.value||'',f=document.getElementById('gameImage').files[0];if(f){var r=new FileReader();r.onload=async(e)=>{await push(ref(db,'cafeGames'),{name:n,systemId:s,imageBase64:e.target.result,genre:gen});};r.readAsDataURL(f);}else await push(ref(db,'cafeGames'),{name:n,systemId:s,imageBase64:null,genre:gen});document.getElementById('gameName').value='';alert('✅ Added!');};
+    window.addProduct=async()=>{var n=document.getElementById('prodName').value.trim(),p=parseInt(document.getElementById('prodPrice').value);if(!n||isNaN(p))return;var d={name:n,price:p,platform:document.getElementById('prodCategory')?.value||'',condition:document.getElementById('prodCondition')?.value||'New',inStock:document.getElementById('prodInStock')?.checked??true};var f=document.getElementById('prodImage').files[0];if(f){var r=new FileReader();r.onload=async(e)=>{d.imageBase64=e.target.result;await push(ref(db,'products'),d);};r.readAsDataURL(f);}else await push(ref(db,'products'),d);['prodName','prodPrice'].forEach(id=>document.getElementById(id).value='');alert('✅ Added!');};
+    window.clearAll=(path)=>{if(confirm('Clear?'))set(ref(db,path),null);};
+
+    window.toggleChat=()=>{if(isGuest){alert('Login!');return;}var m=document.getElementById('chatModal');m.style.display=m.style.display==='block'?'none':'block';};
+    window.sendChat=()=>{if(isGuest)return;var msg=document.getElementById('chatInput').value.trim();if(msg&&currentUser){push(ref(db,'chats/'+currentUser.uid),{message:msg,sender:'user',timestamp:new Date().toISOString()});document.getElementById('chatInput').value='';}};
+    window.bookTable=async()=>{var n=document.getElementById('bookName').value.trim(),p=document.getElementById('bookPhone').value.trim(),d=document.getElementById('bookDate').value,t=document.getElementById('bookTime').value;if(!n||!p||!d||!t){alert('Fill all');return;}await push(ref(db,'bookings'),{name:n,phone:p,date:d,time:t});alert('✅ Booked!');['bookName','bookPhone','bookDate','bookTime'].forEach(id=>document.getElementById(id).value='');};
+
+    window.setFilter=(type,value,el)=>{if(type==='condition')filterCondition=value;else filterPlatform=value;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));el.classList.add('active');};
+    window.clearFilters=()=>{filterCondition='all';filterPlatform='all';document.querySelectorAll('#conditionFilters button, #platformFilters button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('#conditionFilters button')[0]?.classList.add('active');document.querySelectorAll('#platformFilters button')[0]?.classList.add('active');document.getElementById('filterInStock').checked=false;loadAllData();};
+    window.applyFilters=()=>loadAllData();
+    window.toggleFilterPanel=()=>document.getElementById('filterPanel').classList.toggle('show');
+
+    async function loadAllData(){
+        var bs=await get(ref(db,'settings/branding'));if(bs.exists())applyB(bs.val());
+        var cs=await get(ref(db,'settings/contact'));if(cs.exists())applyL(cs.val());
+        var ts=await get(ref(db,'settings/theme'));if(ts.exists()){currentTheme=ts.val();applyTheme(currentTheme);}
+        var nl=await get(ref(db,'settings/navLogo'));if(nl.exists()){document.getElementById('navLogoImg').src=nl.val();document.getElementById('navLogoImg').style.display='block';document.getElementById('adminNavLogoPreview').src=nl.val();document.getElementById('adminNavLogoPreview').style.display='block';document.getElementById('navLogoPlaceholder').style.display='none';}
+
+        onValue(ref(db,'systems'),snap=>{
+            allSystems = snap.val() || {};
+            var list=document.getElementById('systemsList'),sel1=document.getElementById('gameSystem'),sel2=document.getElementById('editGameSystem'),cafeFilter=document.getElementById('cafeSystemFilter');
+            if(list){list.innerHTML=Object.keys(allSystems).length===0?'<p>No systems</p>':'';Object.entries(allSystems).forEach(([id,sys])=>{list.innerHTML+='<div class="item-row"><span>'+(sys.imageBase64?'<img src="'+sys.imageBase64+'">':'🎮')+' '+sys.name+'</span><button class="remove-btn" onclick="del(\'systems/'+id+'\')">❌</button></div>';});}
+            var opts='<option value="">Select...</option>'+Object.entries(allSystems).map(([id,s])=>'<option value="'+id+'">'+s.name+'</option>').join('');
+            if(sel1)sel1.innerHTML=opts;
+            if(sel2&&!editingGameId)sel2.innerHTML=opts;
+            if(cafeFilter) cafeFilter.innerHTML = '<option value="all">🖥️ All Systems</option>' + Object.entries(allSystems).map(([id,s])=>'<option value="'+id+'">'+s.name+'</option>').join('');
+        });
+
+        onValue(ref(db,'cafeGames'),snap=>{
+            allGames = snap.val() || {};
+            var list=document.getElementById('gamesList');
+            filterGames();
+            if(list){list.innerHTML=Object.keys(allGames).length===0?'<p>No games</p>':'';Object.entries(allGames).forEach(([id,game])=>{list.innerHTML+='<div class="item-row"><span>'+(game.imageBase64?'<img src="'+game.imageBase64+'">':'🕹️')+' '+game.name+' '+(game.genre?'('+game.genre+')':'')+'</span><div><button class="edit-btn" onclick="editGame(\''+id+'\')">✏️</button> <button class="remove-btn" onclick="del(\'cafeGames/'+id+'\')">❌</button></div></div>';});}
+        });
+
+        onValue(ref(db,'products'),snap=>{
+            var d=snap.val()||{};
+            var row=document.getElementById('productsRow'),list=document.getElementById('productsList');
+            if(row){var prods=Object.entries(d).map(([id,v])=>({id,...v}));var pSearch=(document.getElementById('productSearch')?.value||'').toLowerCase();if(pSearch)prods=prods.filter(p=>p.name.toLowerCase().includes(pSearch));if(document.getElementById('filterInStock')?.checked)prods=prods.filter(p=>p.inStock!==false);if(filterCondition!=='all')prods=prods.filter(p=>(p.condition||'New')===filterCondition);if(filterPlatform!=='all')prods=prods.filter(p=>p.platform===filterPlatform);var sv=document.getElementById('sortSelect')?.value;if(sv==='price-asc')prods.sort((a,b)=>(a.price||0)-(b.price||0));else if(sv==='price-desc')prods.sort((a,b)=>(b.price||0)-(a.price||0));row.innerHTML=prods.length===0?'<div style="text-align:center;padding:20px;grid-column:1/-1;">No products</div>':'';prods.forEach(prod=>{row.innerHTML+='<div class="product-card"><div class="product-img">'+(prod.imageBase64?'<img src="'+prod.imageBase64+'">':'💰')+'</div><div class="product-info"><strong>'+prod.name+'</strong><div class="price">₹'+prod.price+'</div><div class="product-badges">'+(prod.condition?'<span>'+prod.condition+'</span>':'')+(prod.platform?'<span>'+prod.platform+'</span>':'')+(prod.inStock===false?'<span style="background:#ffe0e0;color:red;">Out</span>':'')+'</div><button class="add-cart-btn" onclick="addToCart({id:\''+prod.id+'\',name:\''+prod.name+'\',price:'+prod.price+',imageBase64:\''+(prod.imageBase64||'')+'\'})">➕ Cart</button></div></div>';});}
+            if(list){list.innerHTML=Object.keys(d).length===0?'<p>No products</p>':'';Object.entries(d).forEach(([id,prod])=>{list.innerHTML+='<div class="item-row"><span>'+(prod.imageBase64?'<img src="'+prod.imageBase64+'">':'💰')+' '+prod.name+' - ₹'+prod.price+'</span><button class="remove-btn" onclick="del(\'products/'+id+'\')">❌</button></div>';});}
+        });
+
+        onValue(ref(db,'orders'),snap=>{var d=snap.val();var l=document.getElementById('ordersList');if(l){l.innerHTML=!d?'<p>No</p>':'';if(d)Object.entries(d).forEach(([id,o])=>{l.innerHTML+='<div class="item-row"><span>📦 '+o.customerName+' - '+o.productName+' ₹'+o.price+'</span><button class="remove-btn" onclick="del(\'orders/'+id+'\')">❌</button></div>';});}});
+        onValue(ref(db,'users'),snap=>{var d=snap.val();var l=document.getElementById('usersList');if(l){l.innerHTML=!d?'<p>No</p>':'';if(d)Object.entries(d).forEach(([id,u])=>{l.innerHTML+='<div class="item-row"><span>👤 '+u.name+'<br><small>📞'+u.phone+'</small></span><button class="remove-btn" onclick="del(\'users/'+id+'\')">❌</button></div>';});}});
+        onValue(ref(db,'carts'),snap=>{var d=snap.val();var l=document.getElementById('cartsList');if(l){l.innerHTML=!d?'<p>No</p>':'';if(d)Object.entries(d).forEach(([uid,c])=>{l.innerHTML+='<div class="item-row"><span>🛒 '+uid+' - '+(c.items||[]).length+' items</span><button class="remove-btn" onclick="del(\'carts/'+uid+'\')">❌</button></div>';});}});
+        onValue(ref(db,'chats'),snap=>{var d=snap.val();var l=document.getElementById('chatsList');if(l){l.innerHTML=!d?'<p>No</p>':'';if(d)Object.entries(d).forEach(([uid,msgs])=>{l.innerHTML+='<div class="item-row"><strong>'+uid+'</strong> <input id="reply_'+uid+'" placeholder="Reply..." style="width:60%;padding:4px;border-radius:8px;border:1px solid #ddd;background:var(--card);color:var(--text);"><button class="edit-btn" onclick="replyAdmin(\''+uid+'\')">📤</button></div>';});}});
+        onValue(ref(db,'bookings'),snap=>{var d=snap.val();var l=document.getElementById('bookingsList');if(l){l.innerHTML=!d?'<p>No</p>':'';if(d)Object.entries(d).forEach(([id,b])=>{l.innerHTML+='<div class="item-row"><span>📅 '+b.name+' | '+b.date+' '+b.time+'</span><button class="remove-btn" onclick="del(\'bookings/'+id+'\')">❌</button></div>';});}});
+
+        if(!isGuest&&currentUser){onValue(ref(db,'chats/'+currentUser.uid),snap=>{var msgs=snap.val(),c=document.getElementById('chatMessages');if(!c)return;var old=c.children.length;c.innerHTML=msgs?'':'<div class="chat-message admin">👋 Welcome!</div>';if(msgs)Object.values(msgs).sort((a,b)=>(a.timestamp||'').localeCompare(b.timestamp||'')).forEach(m=>{c.innerHTML+='<div class="chat-message '+m.sender+'">'+m.message+'</div>';});if(c.children.length>old&&old>0)playSound();c.scrollTop=c.scrollHeight;});}
+    }
+
+    async function loadAdminFormData(){
+        var[bs,cs]=await Promise.all([get(ref(db,'settings/branding')),get(ref(db,'settings/contact'))]);
+        if(bs.exists()){var d=bs.val();['adminBrandName','adminSubtitle','adminTagline','adminBio'].forEach((id,i)=>{document.getElementById(id).value=[d.brandName,d.subtitle,d.tagline,d.bio][i]||'';});}
+        if(cs.exists()){var d=cs.val();['adminLocation','adminPhone','adminEmail','adminWhatsapp','adminInstagram','adminFacebook','adminYoutube'].forEach((id,i)=>{document.getElementById(id).value=[d.location,d.phone,d.email,d.whatsapp,d.instagram,d.facebook,d.youtube][i]||'';});}
+    }
+
+    window.del=(path)=>{if(confirm('Delete?'))remove(ref(db,path));};
+    window.replyAdmin=async(uid)=>{var inp=document.getElementById('reply_'+uid),reply=inp.value.trim();if(reply){await push(ref(db,'chats/'+uid),{message:reply,sender:'admin',timestamp:new Date().toISOString()});inp.value='';alert('✅ Sent!');}};
+</script>
+</body>
+</html>
